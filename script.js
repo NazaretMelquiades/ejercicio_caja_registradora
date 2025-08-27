@@ -18,7 +18,7 @@ let cash = [
 ];
 
 function totalMoney(array) {
-    return array.reduce((acc, elem) => acc + elem.valor * elem.cantidad, 0);
+    return array.reduce((acc, elem) => acc + elem.value * elem.quantity, 0);
 }
 
 // Funcionalidad caja registradora
@@ -66,23 +66,21 @@ function processPayment(price, payment) {
             tempCash[i].quantity -= use;
             changeBreakdown[i].quantity += use;
         }
-
-        if (change > 0) {
-            console.log("Unable to give exact change.");
-            return;
-        }
-
-        // Update the cash register: add payment and subtract change
-        cash = cash.map((e, i) => ({
-            value: e.value,
-            quantity: e.quantity + payment[i].quantity - changeBreakdown[i].quantity
-        }));
-
-        console.log(`Change to return: ${difference.toFixed(2)} €`);
-        console.log("Change breakdown:", changeBreakdown.filter(e => e.quantity > 0));
-        console.log("New state of the cash register:", cash);
+    }
+    if (change > 0) {
+        console.log("Unable to give exact change.");
+        return;
     }
 
+    // Update the cash register: add payment and subtract change
+    cash = cash.map((e, i) => ({
+        value: e.value,
+        quantity: e.quantity + payment[i].quantity - changeBreakdown[i].quantity
+    }));
+
+    console.log(`Change to return: ${difference.toFixed(2)} €`);
+    console.log("Change breakdown:", changeBreakdown.filter(e => e.quantity > 0));
+    console.log("New state of the cash register:", cash);
 }
 
 
